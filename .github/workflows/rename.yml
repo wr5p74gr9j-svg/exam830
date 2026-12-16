@@ -1,0 +1,16 @@
+name: Rename ENG3-014
+on: push
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git mv ENG3-014_candidate.zip ENG3-014.zip
+          git rm .github/workflows/rename.yml
+          git commit -m "Rename zip to ENG3-014.zip"
+          git push
